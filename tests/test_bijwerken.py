@@ -1,0 +1,80 @@
+"""Tests voor scripts/bijwerken.py. De voorbeeldpagina's zijn zelf geschreven; er staat geen casinotekst in."""
+import csv
+import importlib.util
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("bijwerken", ROOT / "scripts" / "bijwerken.py")
+bw = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bw)
+
+PAGINA = """<html><head><script>var x = "verlieslimiet 999";</script></head><body>
+<p>Je kunt een stortingslimiet instellen van maximaal €500 per maand voor je account.</p>
+<p>Een sessielimiet stop je na 2 uur per dag automatisch.</p><p>Meer over de stortingslimiet vind je in je profiel.</p>
+<p>%s</p></body></html>""" % ("woord " * 200)
+
+
+class Lezen(unittest.TestCase):
+    def test_soorten_en_bedragen(self):
+        g, woorden = bw.zoek_limieten(PAGINA)
+        self.assertEqual(g["storting"]["bedragen"], ["€500 per maand"])
+        self.assertEqual(g["tijd"]["bedragen"], ["2 uur per dag"])
+        self.assertGreater(woorden, 150)
+
+    def test_script_telt_niet(self):
+        g, _ = bw.zoek_limieten(PAGINA)
+        self.assertNotIn("verlies", g)
+
+    def test_korte_regel_zonder_zin_telt_niet(self):
+        g, _ = bw.zoek_limieten("<p>stortingslimiet</p>")
+        self.assertEqual(g, {})
+
+    def test_fragment_hoogstens_twaalf_woorden(self):
+        g, _ = bw.zoek_limieten(PAGINA)
+        self.assertLessEqual(len(g["storting"]["fragment"].split()), 12)
+
+
+class Bouwen(unittest.TestCase):
+    CAS = [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"]}, {"casino": "B", "domein": "b.nl", "paginas": []},
+           {"casino": "C", "domein": "c.nl", "paginas": ["https://c.nl/rg"]}, {"casino": "D", "domein": "d.nl", "paginas": ["https://d.nl/rg"], "uitgesloten": "robots"}]
+
+    def test_uitkomsten(self):
+        pag = {"https://a.nl/rg": (200, PAGINA), "https://c.nl/rg": (200, "<p>%s</p>" % ("leeg " * 10))}
+        rijen, uit = bw.bouw(self.CAS, lambda u: pag.get(u, (404, "")), "2026-12-15")
+        st = {c["domein"]: c["status"] for c in uit}
+        self.assertEqual(st, {"a.nl": "gelezen", "b.nl": "niet gelezen", "c.nl": "niet gelezen", "d.nl": "niet gelezen"})
+        self.assertEqual({r["domein"] for r in rijen}, {"a.nl"})
+
+    def test_uitgesloten_site_wordt_niet_opgehaald(self):
+        gevraagd = []
+        bw.bouw(self.CAS, lambda u: gevraagd.append(u) or (404, ""), "2026-12-15")
+        self.assertNotIn("https://d.nl/rg", gevraagd)
+
+
+class Gegevens(unittest.TestCase):
+    RIJEN = json.loads((ROOT / "data" / "limieten.json").read_text(encoding="utf-8"))
+
+    def test_csv_hoort_bij_json(self):
+        with open(ROOT / "data" / "limieten.csv", encoding="utf-8", newline="") as f:
+            rijen = list(csv.DictReader(f))
+        self.assertEqual(len(rijen), len(self.RIJEN))
+        self.assertEqual(list(rijen[0]), bw.VELDEN)
+
+    def test_elke_regel_hoort_bij_een_gelezen_casino(self):
+        casinos = {c["domein"]: c for c in json.loads((ROOT / "data" / "casinos.json").read_text(encoding="utf-8"))}
+        for r in self.RIJEN:
+            self.assertEqual(casinos[r["domein"]]["status"], "gelezen", r["domein"])
+
+    def test_wettelijke_grenzen_in_orde(self):
+        self.assertEqual(bw.valideer_wettelijk(json.loads((ROOT / "data" / "wettelijk.json").read_text(encoding="utf-8"))), [])
+
+    def test_slechte_wettelijke_rij(self):
+        slecht = {"id": "x", "datum": "morgen", "bron_url": "https://example.org"}
+        fouten = bw.valideer_wettelijk([slecht])
+        self.assertTrue(any("datum" in f for f in fouten) and any("bron_url" in f for f in fouten))
+
+
+if __name__ == "__main__":
+    unittest.main()

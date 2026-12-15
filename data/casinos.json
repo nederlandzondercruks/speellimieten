@@ -1,0 +1,308 @@
+[
+  {
+    "casino": "BetMGM",
+    "domein": "betmgm.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "711",
+    "domein": "711.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "BetCity",
+    "domein": "betcity.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Bingoal",
+    "domein": "bingoal.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "777",
+    "domein": "casino777.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Circus.nl",
+    "domein": "circus.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Fair Play Online Casino",
+    "domein": "fairplaycasino.nl",
+    "paginas": [
+      "https://fairplaycasino.nl/klantenservice/verantwoord-spelen"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://fairplaycasino.nl/klantenservice/verantwoord-spelen"
+    ]
+  },
+  {
+    "casino": "888",
+    "domein": "888.nl",
+    "paginas": [
+      "https://888.nl/nl/responsible-gaming"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://888.nl/nl/responsible-gaming"
+    ]
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "paginas": [
+      "https://starcasino.nl/verantwoord-spelen",
+      "https://starcasino.nl/help/verantwoordspelen"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://starcasino.nl/verantwoord-spelen"
+    ]
+  },
+  {
+    "casino": "Bet365",
+    "domein": "bet365.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "uitgesloten": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet",
+    "reden": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet"
+  },
+  {
+    "casino": "Holland Casino Online",
+    "domein": "hollandcasino.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Hard Rock Casino",
+    "domein": "hardrockcasino.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Jacks.nl",
+    "domein": "jacks.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "LeoVegas",
+    "domein": "leovegas.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Lucky7casino.nl",
+    "domein": "lucky7casino.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "paginas": [
+      "https://ggpoker.nl/responsible-gaming/"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://ggpoker.nl/responsible-gaming/"
+    ]
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "paginas": [
+      "https://nl.onecasino.com/information/responsiblegaming"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://nl.onecasino.com/information/responsiblegaming"
+    ]
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "paginas": [
+      "https://unibet.nl/general-info/whentostop"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://unibet.nl/general-info/whentostop"
+    ]
+  },
+  {
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "paginas": [
+      "https://winz.nl/over-ons/verantwoord-spelen"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://winz.nl/over-ons/verantwoord-spelen"
+    ]
+  },
+  {
+    "casino": "Kansino",
+    "domein": "kansino.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Vbet",
+    "domein": "vbet.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Betnation",
+    "domein": "betnation.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Tonybet",
+    "domein": "tonybet.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "TOTO Casino",
+    "domein": "casino.toto.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Getlucky (ComeOn!)",
+    "domein": "getlucky.nl",
+    "paginas": [
+      "https://getlucky.nl/nl/responsible-gaming"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://getlucky.nl/nl/responsible-gaming"
+    ]
+  },
+  {
+    "casino": "ComeOn!",
+    "domein": "comeon.nl",
+    "paginas": [
+      "https://comeon.nl/nl/responsible-gaming"
+    ],
+    "status": "gelezen",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://comeon.nl/nl/responsible-gaming"
+    ]
+  },
+  {
+    "casino": "Zeturf",
+    "domein": "zeturf.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "reden": "geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina"
+  },
+  {
+    "casino": "Zebet",
+    "domein": "zebet.nl",
+    "paginas": [
+      "https://zebet.nl/nl/personal-data/limites",
+      "https://zebet.nl/nl/personal-data/responsible-gambling"
+    ],
+    "status": "gelezen, geen limiet genoemd",
+    "gelezen_op": "2026-12-15",
+    "gelezen_paginas": [
+      "https://zebet.nl/nl/personal-data/limites",
+      "https://zebet.nl/nl/personal-data/responsible-gambling"
+    ]
+  },
+  {
+    "casino": "Hommerson",
+    "domein": "hommerson.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "uitgesloten": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet",
+    "reden": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet"
+  },
+  {
+    "casino": "Oranje Palace",
+    "domein": "oranjepalace.nl",
+    "paginas": [],
+    "status": "niet gelezen",
+    "gelezen_op": "",
+    "gelezen_paginas": [],
+    "uitgesloten": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet",
+    "reden": "robots.txt van de site verbiedt geautomatiseerd lezen; we lezen deze site niet"
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "casino": "Fair Play Online Casino",
+    "domein": "fairplaycasino.nl",
+    "limiet": "storting",
+    "bedragen": [
+      "€700 per kalendermaand",
+      "€300"
+    ],
+    "fragment": "geen bewijs aan, dan blijft je nettostortingsgrens €700 per kalendermaand, of €300",
+    "bron_url": "https://fairplaycasino.nl/klantenservice/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "888",
+    "domein": "888.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "fragment": "Wat is een Netto Stortingslimiet?",
+    "bron_url": "https://888.nl/nl/responsible-gaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "storting",
+    "bedragen": [
+      "€300",
+      "€300 per maand"
+    ],
+    "fragment": "zou ervoor kunnen kiezen om je stortingslimiet op €300 per maand te",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "tijd",
+    "bedragen": [
+      "2 uur per dag"
+    ],
+    "fragment": "Voor de tijdslimiet geldt een maximum van 2",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "saldo",
+    "bedragen": [
+      "€2500"
+    ],
+    "fragment": "Voor de saldolimiet geldt een maximum van €2500,-",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "fragment": "Lagere Maximum Stortingslimieten",
+    "bron_url": "https://ggpoker.nl/responsible-gaming/",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "limiet": "tijd",
+    "bedragen": [],
+    "fragment": "dag, week of maand, je Inlog Tijdslimiet .",
+    "bron_url": "https://ggpoker.nl/responsible-gaming/",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "limiet": "saldo",
+    "bedragen": [],
+    "fragment": "GGPoker spelersrekening kunt hebben staan, je Balanslimiet . Alles boven je Balanslimiet",
+    "bron_url": "https://ggpoker.nl/responsible-gaming/",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "limiet": "storting",
+    "bedragen": [
+      "€ 350",
+      "€ 150"
+    ],
+    "fragment": "Het verhogen van je stortingslimiet naar, of meer dan, €",
+    "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "limiet": "verlies",
+    "bedragen": [],
+    "fragment": "Met een verlieslimiet kun je instellen wat het",
+    "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "limiet": "inzet",
+    "bedragen": [],
+    "fragment": "verhogen zijn: de tijdslimiet, saldolimiet, verlieslimiet, inzetlimiet en sessielimiet. Voor het verhogen",
+    "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "limiet": "tijd",
+    "bedragen": [
+      "€ 400 per maand",
+      "6 uur per dag"
+    ],
+    "fragment": "€ 400 per maand en een toegangstijdslimiet van 6 uur per dag.",
+    "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "One Casino",
+    "domein": "nl.onecasino.com",
+    "limiet": "saldo",
+    "bedragen": [],
+    "fragment": "Als de max. saldolimiet leidt tot een uitbetaling worden",
+    "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "storting",
+    "bedragen": [
+      "€50",
+      "€50"
+    ],
+    "fragment": "Als je een wekelijkse stortingslimiet van €50 instelt en vervolgens",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "verlies",
+    "bedragen": [
+      "€100 per week",
+      "€100",
+      "€50",
+      "€50",
+      "€100"
+    ],
+    "fragment": "Als je een verlieslimiet instelt van €100 per week",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "tijd",
+    "bedragen": [
+      "2 uur"
+    ],
+    "fragment": "Als je een dagelijkse sessielimiet van 2 uur instelt, word",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "saldo",
+    "bedragen": [
+      "€100",
+      "€120",
+      "€20"
+    ],
+    "fragment": "Als je een saldolimiet van €100 instelt en jouw",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "fragment": "Stel stortingslimieten in",
+    "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "limiet": "verlies",
+    "bedragen": [],
+    "fragment": "Stel een verlieslimiet in",
+    "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Getlucky (ComeOn!)",
+    "domein": "getlucky.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "fragment": "Wat is een Netto Stortingslimiet?",
+    "bron_url": "https://getlucky.nl/nl/responsible-gaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "ComeOn!",
+    "domein": "comeon.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "fragment": "Wat is een Netto Stortingslimiet?",
+    "bron_url": "https://comeon.nl/nl/responsible-gaming",
+    "gelezen_op": "2026-12-15"
+  }
+]

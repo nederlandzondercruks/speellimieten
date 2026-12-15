@@ -1,0 +1,67 @@
+[
+  {
+    "id": "2021-beleidsregel-eerste-versie",
+    "datum": "2021-04-01",
+    "datum_soort": "ingang",
+    "wat": "De eerste versie van de Beleidsregel verantwoord spelen gaat gelden: de uitleg van de toezichthouder over verslavingspreventie en reclame bij online kansspelen, speelcasino's en speelautomatenhallen.",
+    "bedrag_eur": null,
+    "geldt_voor": "aanbieders van online kansspelen, speelcasino's en speelautomatenhallen",
+    "bron_titel": "Pagina Beleidsregel verantwoord spelen",
+    "bron_url": "https://kansspelautoriteit.nl/beleidsregel-verantwoord-spelen",
+    "gepubliceerd_op": "2024-06-03",
+    "controle_zin": "De eerste versie trad in werking op 1 april 2021",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "id": "2022-spelers-stellen-eigen-limieten",
+    "datum": "2022-01-31",
+    "datum_soort": "bekendgemaakt",
+    "wat": "De wet vraagt dat een speler voor het spelen zelf limieten instelt, in geld en in tijd. Er is geen wettelijk maximum voor die limieten: de KSA noemt als voorbeeld dat een speler van 24 jaar of ouder 24 uur per dag en 100.000 euro per dag kan kiezen, wat een aanbieder strikt genomen niet verkeerd doet.",
+    "bedrag_eur": null,
+    "geldt_voor": "alle spelers bij online aanbieders",
+    "bron_titel": "Column over speellimieten van de voorzitter van de KSA",
+    "bron_url": "https://kansspelautoriteit.nl/speellimieten",
+    "gepubliceerd_op": "2022-01-31",
+    "controle_zin": "In de wet staat dat een speler, voordat hij gaat spelen, limieten in moet stellen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "id": "2024-nettostorting-24-plus",
+    "datum": "2024-06-03",
+    "datum_soort": "bekendgemaakt",
+    "wat": "Bij een stortingsbedrag van 700 euro of meer in een kalendermaand moet de aanbieder nagaan of de speler zich het gokken kan veroorloven. Blijkt dat niet het geval, dan blokkeert de aanbieder verdere stortingen in die maand. Het grootste deel van de beleidsregel gaat direct in.",
+    "bedrag_eur": 700,
+    "geldt_voor": "spelers van 24 jaar en ouder",
+    "bron_titel": "Bericht over de aangepaste Beleidsregel verantwoord spelen",
+    "bron_url": "https://kansspelautoriteit.nl/kansspelautoriteit-publiceert-aangepaste-beleidsregel-verantwoord-spelen",
+    "gepubliceerd_op": "2024-06-03",
+    "controle_zin": "of €700 (vanaf 24 jaar) of meer",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "id": "2024-nettostorting-18-23",
+    "datum": "2024-06-03",
+    "datum_soort": "bekendgemaakt",
+    "wat": "Voor jongvolwassenen ligt dezelfde toets bij 300 euro in een kalendermaand: bij dat bedrag of meer moet de aanbieder nagaan of de speler het kan dragen en anders verdere stortingen in die maand blokkeren.",
+    "bedrag_eur": 300,
+    "geldt_voor": "spelers van 18 tot en met 23 jaar",
+    "bron_titel": "Bericht over de aangepaste Beleidsregel verantwoord spelen",
+    "bron_url": "https://kansspelautoriteit.nl/kansspelautoriteit-publiceert-aangepaste-beleidsregel-verantwoord-spelen",
+    "gepubliceerd_op": "2024-06-03",
+    "controle_zin": "Bij het storten van €300 (jongvolwassenen van 18 tot 24 jaar)",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "id": "2024-tweede-ingangsdatum",
+    "datum": "2024-10-01",
+    "datum_soort": "ingang",
+    "wat": "De bepalingen over het analyseren en vastleggen van speelgedrag en over ingrijpen daarin gaan pas op 1 oktober 2024 gelden, zodat aanbieders hun systemen kunnen aanpassen.",
+    "bedrag_eur": null,
+    "geldt_voor": "aanbieders van online kansspelen",
+    "bron_titel": "Bericht over de data van inwerkingtreding",
+    "bron_url": "https://kansspelautoriteit.nl/ksa-definitieve-data-inwerkingtreding-wijziging-beleidsregel-verantwoord-spelen",
+    "gepubliceerd_op": "2024-04-29",
+    "controle_zin": "De tweede inwerkingtredingsdatum is 1 oktober 2024",
+    "gelezen_op": "2026-12-15"
+  }
+]
