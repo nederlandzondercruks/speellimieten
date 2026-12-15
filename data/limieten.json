@@ -3,55 +3,27 @@
     "casino": "Fair Play Online Casino",
     "domein": "fairplaycasino.nl",
     "limiet": "storting",
-    "bedragen": [
-      "€700 per kalendermaand",
-      "€300"
-    ],
-    "fragment": "geen bewijs aan, dan blijft je nettostortingsgrens €700 per kalendermaand, of €300",
+    "bedragen": ["€700 per kalendermaand", "€300 per kalendermaand"],
+    "feit": "Verplicht bij het aanmaken van je account: een maximum aan stortingen per dag, week of maand. Daarnaast geldt een nettostortingsgrens van €700 per kalendermaand (€300 voor 18 tot en met 23 jaar) tenzij je inkomen aantoont.",
     "bron_url": "https://fairplaycasino.nl/klantenservice/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
-    "casino": "888",
-    "domein": "888.nl",
-    "limiet": "storting",
-    "bedragen": [],
-    "fragment": "Wat is een Netto Stortingslimiet?",
-    "bron_url": "https://888.nl/nl/responsible-gaming",
-    "gelezen_op": "2026-12-15"
-  },
-  {
-    "casino": "Starcasino",
-    "domein": "starcasino.nl",
-    "limiet": "storting",
-    "bedragen": [
-      "€300",
-      "€300 per maand"
-    ],
-    "fragment": "zou ervoor kunnen kiezen om je stortingslimiet op €300 per maand te",
-    "bron_url": "https://starcasino.nl/verantwoord-spelen",
-    "gelezen_op": "2026-12-15"
-  },
-  {
-    "casino": "Starcasino",
-    "domein": "starcasino.nl",
+    "casino": "Fair Play Online Casino",
+    "domein": "fairplaycasino.nl",
     "limiet": "tijd",
-    "bedragen": [
-      "2 uur per dag"
-    ],
-    "fragment": "Voor de tijdslimiet geldt een maximum van 2",
-    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "bedragen": ["8 uur per dag"],
+    "feit": "Verplicht: een maximum aan speeltijd per dag, week of maand, in te stellen tot hoogstens 8 uur per dag.",
+    "bron_url": "https://fairplaycasino.nl/klantenservice/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
-    "casino": "Starcasino",
-    "domein": "starcasino.nl",
+    "casino": "Fair Play Online Casino",
+    "domein": "fairplaycasino.nl",
     "limiet": "saldo",
-    "bedragen": [
-      "€2500"
-    ],
-    "fragment": "Voor de saldolimiet geldt een maximum van €2500,-",
-    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "bedragen": [],
+    "feit": "Verplicht: het hoogste saldo dat je op je account wilt hebben. Wat door winst boven dat bedrag uitkomt, gaat automatisch naar je bankrekening.",
+    "bron_url": "https://fairplaycasino.nl/klantenservice/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
@@ -59,7 +31,16 @@
     "domein": "ggpoker.nl",
     "limiet": "storting",
     "bedragen": [],
-    "fragment": "Lagere Maximum Stortingslimieten",
+    "feit": "Verplicht bij het openen van een rekening: een maximum aan geld dat je per dag, week of maand besteedt. Voor jongvolwassenen gelden lagere maximale stortingslimieten.",
+    "bron_url": "https://ggpoker.nl/responsible-gaming/",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "GGpoker.nl",
+    "domein": "ggpoker.nl",
+    "limiet": "verlies",
+    "bedragen": [],
+    "feit": "Optioneel: een verlieslimiet, in te stellen op de pagina Speel Bewust van je account.",
     "bron_url": "https://ggpoker.nl/responsible-gaming/",
     "gelezen_op": "2026-12-15"
   },
@@ -68,7 +49,7 @@
     "domein": "ggpoker.nl",
     "limiet": "tijd",
     "bedragen": [],
-    "fragment": "dag, week of maand, je Inlog Tijdslimiet .",
+    "feit": "Verplicht: een maximum aan toegangstijd tot de spelersinterface per dag, week of maand. Bereik je de maandlimiet, dan is je account de rest van die maand geschorst.",
     "bron_url": "https://ggpoker.nl/responsible-gaming/",
     "gelezen_op": "2026-12-15"
   },
@@ -76,8 +57,8 @@
     "casino": "GGpoker.nl",
     "domein": "ggpoker.nl",
     "limiet": "saldo",
-    "bedragen": [],
-    "fragment": "GGPoker spelersrekening kunt hebben staan, je Balanslimiet . Alles boven je Balanslimiet",
+    "bedragen": ["€100"],
+    "feit": "Verplicht: het hoogste bedrag op je spelersrekening. Is het overschot meer dan €100, dan gaat dat bedrag naar je bank; is het minder, dan gaat €100 of, bij een saldo onder €100, het hele saldo.",
     "bron_url": "https://ggpoker.nl/responsible-gaming/",
     "gelezen_op": "2026-12-15"
   },
@@ -85,11 +66,8 @@
     "casino": "One Casino",
     "domein": "nl.onecasino.com",
     "limiet": "storting",
-    "bedragen": [
-      "€ 350",
-      "€ 150"
-    ],
-    "fragment": "Het verhogen van je stortingslimiet naar, of meer dan, €",
+    "bedragen": ["€350 per maand", "€150 per maand", "€5.000 per dag", "€400 per maand"],
+    "feit": "Verplicht, per dag, week of maand. Boven €350 per maand (24 jaar en ouder) of €150 (jonger dan 24) volgt eerst een gesprek via de livechat. Hoogste waarde: €5.000 per dag; onder de 24 jaar €400 per maand.",
     "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
     "gelezen_op": "2026-12-15"
   },
@@ -98,7 +76,7 @@
     "domein": "nl.onecasino.com",
     "limiet": "verlies",
     "bedragen": [],
-    "fragment": "Met een verlieslimiet kun je instellen wat het",
+    "feit": "Optioneel: het hoogste verlies per dag, week of maand. Is het bereikt, dan kun je geen nieuwe inzetten doen tot de limiet opnieuw begint.",
     "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
     "gelezen_op": "2026-12-15"
   },
@@ -107,7 +85,7 @@
     "domein": "nl.onecasino.com",
     "limiet": "inzet",
     "bedragen": [],
-    "fragment": "verhogen zijn: de tijdslimiet, saldolimiet, verlieslimiet, inzetlimiet en sessielimiet. Voor het verhogen",
+    "feit": "Optioneel: het hoogste bedrag aan inzetten per dag, week of maand. Is het bereikt, dan kun je niet meer inzetten tot de limiet opnieuw begint.",
     "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
     "gelezen_op": "2026-12-15"
   },
@@ -115,11 +93,8 @@
     "casino": "One Casino",
     "domein": "nl.onecasino.com",
     "limiet": "tijd",
-    "bedragen": [
-      "€ 400 per maand",
-      "6 uur per dag"
-    ],
-    "fragment": "€ 400 per maand en een toegangstijdslimiet van 6 uur per dag.",
+    "bedragen": ["8 uur per dag", "56 uur per week", "240 uur per maand", "6 uur per dag"],
+    "feit": "Verplicht: toegangstijd per dag, week of maand, hoogstens 8 uur per dag, 56 per week en 240 per maand; onder de 24 jaar hoogstens 6 uur per dag. Een sessielimiet per speelsessie is optioneel.",
     "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
     "gelezen_op": "2026-12-15"
   },
@@ -128,19 +103,43 @@
     "domein": "nl.onecasino.com",
     "limiet": "saldo",
     "bedragen": [],
-    "fragment": "Als de max. saldolimiet leidt tot een uitbetaling worden",
+    "feit": "Verplicht: het hoogste saldo op je account. Wat daarboven komt, wordt uitbetaald; openstaande bonussen vervallen dan.",
     "bron_url": "https://nl.onecasino.com/information/responsiblegaming",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "feit": "Verplicht bij registratie: een maximum aan stortingen per dag, week of maand.",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "tijd",
+    "bedragen": ["8 uur per dag", "4 uur per dag", "2 uur per dag"],
+    "feit": "Verplicht: een maximum aan speeltijd per dag, week of maand. Hoogstens 8 uur per dag (24 jaar en ouder), 4 uur (20 tot en met 23 jaar) of 2 uur (18 en 19 jaar).",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
+    "gelezen_op": "2026-12-15"
+  },
+  {
+    "casino": "Starcasino",
+    "domein": "starcasino.nl",
+    "limiet": "saldo",
+    "bedragen": ["€2.500"],
+    "feit": "Verplicht: het hoogste saldo op je account; wat daarboven komt, wordt automatisch uitbetaald. Voor 18 tot en met 23 jaar is het hoogste bedrag €2.500.",
+    "bron_url": "https://starcasino.nl/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
     "casino": "Unibet",
     "domein": "unibet.nl",
     "limiet": "storting",
-    "bedragen": [
-      "€50",
-      "€50"
-    ],
-    "fragment": "Als je een wekelijkse stortingslimiet van €50 instelt en vervolgens",
+    "bedragen": [],
+    "feit": "Een maximum aan stortingen per dag, week of maand. Is het bereikt, dan kun je niet meer storten tot de limiet opnieuw begint.",
     "bron_url": "https://unibet.nl/general-info/whentostop",
     "gelezen_op": "2026-12-15"
   },
@@ -148,14 +147,8 @@
     "casino": "Unibet",
     "domein": "unibet.nl",
     "limiet": "verlies",
-    "bedragen": [
-      "€100 per week",
-      "€100",
-      "€50",
-      "€50",
-      "€100"
-    ],
-    "fragment": "Als je een verlieslimiet instelt van €100 per week",
+    "bedragen": [],
+    "feit": "Het hoogste nettoverlies op één product per dag, week of maand; winsten tellen mee. Is het bereikt, dan kun je op dat product niet meer spelen tot de limiet opnieuw begint.",
     "bron_url": "https://unibet.nl/general-info/whentostop",
     "gelezen_op": "2026-12-15"
   },
@@ -163,10 +156,8 @@
     "casino": "Unibet",
     "domein": "unibet.nl",
     "limiet": "tijd",
-    "bedragen": [
-      "2 uur"
-    ],
-    "fragment": "Als je een dagelijkse sessielimiet van 2 uur instelt, word",
+    "bedragen": [],
+    "feit": "Een sessielimiet per dag, week of maand: het aantal uren dat je ingelogd kunt blijven. Daarna word je automatisch uitgelogd. De ingelogde tijd telt mee, niet alleen de speeltijd.",
     "bron_url": "https://unibet.nl/general-info/whentostop",
     "gelezen_op": "2026-12-15"
   },
@@ -174,12 +165,8 @@
     "casino": "Unibet",
     "domein": "unibet.nl",
     "limiet": "saldo",
-    "bedragen": [
-      "€100",
-      "€120",
-      "€20"
-    ],
-    "fragment": "Als je een saldolimiet van €100 instelt en jouw",
+    "bedragen": [],
+    "feit": "Wat boven je saldolimiet uitkomt, wordt apart gezet als beschermde winst en aan het einde van de dag naar je gestuurd.",
     "bron_url": "https://unibet.nl/general-info/whentostop",
     "gelezen_op": "2026-12-15"
   },
@@ -187,8 +174,8 @@
     "casino": "Winz",
     "domein": "winz.nl",
     "limiet": "storting",
-    "bedragen": [],
-    "fragment": "Stel stortingslimieten in",
+    "bedragen": ["€350 per kalendermaand", "€150 per kalendermaand"],
+    "feit": "Een maximum aan stortingen per dag, week of maand. Boven €350 per kalendermaand (24 jaar en ouder) of €150 (18 tot 24 jaar) volgt een verplicht gesprek met een medewerker.",
     "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
@@ -197,26 +184,26 @@
     "domein": "winz.nl",
     "limiet": "verlies",
     "bedragen": [],
-    "fragment": "Stel een verlieslimiet in",
+    "feit": "Het hoogste bedrag dat je per dag, week of maand wilt verliezen. Is het bereikt, dan kun je tot de volgende periode niet verder spelen.",
     "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
-    "casino": "Getlucky (ComeOn!)",
-    "domein": "getlucky.nl",
-    "limiet": "storting",
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "limiet": "tijd",
     "bedragen": [],
-    "fragment": "Wat is een Netto Stortingslimiet?",
-    "bron_url": "https://getlucky.nl/nl/responsible-gaming",
+    "feit": "Een sessielimiet: de langste speeltijd per dag, week of maand.",
+    "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   },
   {
-    "casino": "ComeOn!",
-    "domein": "comeon.nl",
-    "limiet": "storting",
+    "casino": "Winz",
+    "domein": "winz.nl",
+    "limiet": "saldo",
     "bedragen": [],
-    "fragment": "Wat is een Netto Stortingslimiet?",
-    "bron_url": "https://comeon.nl/nl/responsible-gaming",
+    "feit": "Het hoogste saldo op je account. Komt je saldo daarboven uit, dan volgt automatisch een uitbetaling.",
+    "bron_url": "https://winz.nl/over-ons/verantwoord-spelen",
     "gelezen_op": "2026-12-15"
   }
 ]

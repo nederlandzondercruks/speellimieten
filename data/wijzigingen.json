@@ -1,13 +1,16 @@
 {
   "gelezen_op": "2026-12-15",
   "erbij": [
+    "fairplaycasino.nl: saldo",
+    "fairplaycasino.nl: tijd",
+    "ggpoker.nl: verlies",
+    "winz.nl: saldo",
+    "winz.nl: tijd"
+  ],
+  "weg": [
     "888.nl: storting",
     "comeon.nl: storting",
-    "getlucky.nl: storting",
-    "starcasino.nl: saldo",
-    "starcasino.nl: storting",
-    "starcasino.nl: tijd"
+    "getlucky.nl: storting"
   ],
-  "weg": [],
   "bedrag_veranderd": []
 }

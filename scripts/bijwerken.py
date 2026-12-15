@@ -1,8 +1,8 @@
 """Leest de pagina's over verantwoord spelen van casino's met een Nederlandse vergunning en noteert welke limieten het casino zelf noemt.
 
 Het programma schrijft data/limieten.json en .csv, data/casinos.json en data/wijzigingen.json. Een limiet komt alleen in de lijst
-als de gelezen pagina haar noemt; per regel staat een kort fragment, de pagina en de dag van lezen. Bedragen en uren komen alleen
-mee als ze in dezelfde regel staan als de limiet. De wettelijke grenzen (data/wettelijk.json) komen niet van de casino's maar uit
+als de gelezen pagina haar noemt en iemand het feit in eigen woorden heeft vastgelegd in data/feiten.json; een kopje of een
+vraag zonder feit telt niet. Per regel staat dat feit, de pagina en de dag van lezen. De wettelijke grenzen (data/wettelijk.json) komen niet van de casino's maar uit
 berichten van de Kansspelautoriteit en worden met de hand bijgehouden, met bron en controle_zin.
 
 Gebruik:
@@ -36,7 +36,7 @@ USER_AGENT = "ocz-speellimieten/1.0 (open data on limits named by Dutch-licensed
 MIN_INTERVAL = 1.05
 MIN_WOORDEN = 150  # minder leesbare woorden: een lege JavaScript-pagina, we lezen er niets uit
 VERBODEN_AGENTEN = re.compile(r"claude|anthropic|gpt|ccbot|perplexity|google-extended|bytespider|amazonbot|cohere|meta-external|ai2bot|omgili|diffbot", re.I)
-VELDEN = ["casino", "domein", "limiet", "bedragen", "fragment", "bron_url", "gelezen_op"]
+VELDEN = ["casino", "domein", "limiet", "bedragen", "feit", "bron_url", "gelezen_op"]
 WETTELIJK_VELDEN = ["id", "datum", "datum_soort", "wat", "bedrag_eur", "geldt_voor", "bron_titel", "bron_url", "gepubliceerd_op", "controle_zin", "gelezen_op"]
 
 LIMIETEN = {
@@ -155,6 +155,21 @@ def bouw(casinos, lees, vandaag):
     return rijen, uit
 
 
+def met_feiten(rijen, feiten):
+    """Zet een gevonden regel om in een regel met een feit in eigen woorden (data/feiten.json, met de hand bijgehouden).
+    Een regel zonder feit komt niet in de lijst maar in het tweede deel van het resultaat: nog te beoordelen."""
+    f = {(x["domein"], x["limiet"]): x for x in feiten}
+    goed, open_ = [], []
+    for r in rijen:
+        x = f.get((r["domein"], r["limiet"]))
+        if not x:
+            open_.append("%s: %s" % (r["domein"], r["limiet"]))
+            continue
+        goed.append({"casino": r["casino"], "domein": r["domein"], "limiet": r["limiet"], "bedragen": x["bedragen"], "feit": x["feit"],
+                     "bron_url": r["bron_url"], "gelezen_op": r["gelezen_op"]})
+    return goed, open_
+
+
 def valideer_wettelijk(rijen):
     fouten, ids = [], set()
     for r in rijen:
@@ -250,6 +265,13 @@ def main(argv=None):
         ap.error("kies --dry-run, --schrijf, --csv of --valideer")
     vandaag = dt.date.today().isoformat()
     rijen, nieuw = bouw(lees_json(DATA / "casinos.json", []), Lezer(a.map).get, vandaag)
+    rijen, open_ = met_feiten(rijen, lees_json(DATA / "feiten.json", []))
+    if open_:
+        print("nog te beoordelen (geen feit in data/feiten.json): " + ", ".join(open_))
+    met_regel = {r["domein"] for r in rijen}
+    for c in nieuw:
+        if c["status"] == "gelezen" and c["domein"] not in met_regel:
+            c["status"] = "gelezen, geen limiet genoemd"
     oud = lees_json(DATA / "limieten.json", [])
     v = verschil(oud, rijen)
     print("casino's gelezen: %d van %d; regels: %d (was %d); erbij %d, weg %d, bedrag veranderd %d" % (

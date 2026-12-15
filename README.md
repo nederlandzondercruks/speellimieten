@@ -18,13 +18,15 @@ Wat een casino alleen binnen een ingelogd account laat zien, staat hier niet.
 |---|---|
 | `data/limieten.json`, `.csv` | Eén regel per casino en limietsoort. |
 | `data/casinos.json` | Welke casino's en pagina's we probeerden, en de uitkomst, ook als er niets kwam. |
+| `data/feiten.json` | Per casino en limietsoort het feit in eigen woorden, met de bedragen die erbij horen. |
 | `data/wettelijk.json` | De grenzen van de KSA met datum, bron en controlezin. |
 | `data/wijzigingen.json` | Het verschil met de vorige leesronde. |
 | `scripts/bijwerken.py` | Leest de casinopagina's en bouwt de bestanden. |
 
 Een regel in `limieten.json` heeft `casino`, `domein`, `limiet`, `bedragen` (alleen wat in dezelfde regel van de pagina staat),
-`fragment` (hoogstens twaalf woorden), `bron_url` en `gelezen_op`. Een bedrag in een voorbeeldzin van het casino ("stel je een
-limiet van €50 in") is een voorbeeld en geen grens; lees het fragment erbij.
+`feit` (wat de pagina over die limiet zegt, in eigen woorden), `bron_url` en `gelezen_op`. Een kopje of een vraag zonder
+uitleg ("Wat is een stortingslimiet?") is geen feit en komt niet in de lijst. Een bedrag in een voorbeeldzin van het casino
+("stel je een limiet van €50 in") is een voorbeeld en geen grens; dat nemen we niet mee. De feiten staan in `data/feiten.json`.
 
 ## Welke casino's we lezen, en welke niet
 

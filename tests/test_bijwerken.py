@@ -53,6 +53,17 @@ class Bouwen(unittest.TestCase):
         self.assertNotIn("https://d.nl/rg", gevraagd)
 
 
+class Feiten(unittest.TestCase):
+    def test_regel_zonder_feit_valt_weg(self):
+        rijen = [{"casino": "A", "domein": "a.nl", "limiet": "storting", "bedragen": [], "fragment": "Wat is een limiet?", "bron_url": "https://a.nl/rg", "gelezen_op": "2026-12-15"},
+                 {"casino": "B", "domein": "b.nl", "limiet": "tijd", "bedragen": [], "fragment": "x", "bron_url": "https://b.nl/rg", "gelezen_op": "2026-12-15"}]
+        feiten = [{"domein": "b.nl", "limiet": "tijd", "bedragen": ["2 uur per dag"], "feit": "Hoogstens 2 uur per dag."}]
+        goed, open_ = bw.met_feiten(rijen, feiten)
+        self.assertEqual([r["domein"] for r in goed], ["b.nl"])
+        self.assertEqual(goed[0]["bedragen"], ["2 uur per dag"])
+        self.assertEqual(open_, ["a.nl: storting"])
+
+
 class Gegevens(unittest.TestCase):
     RIJEN = json.loads((ROOT / "data" / "limieten.json").read_text(encoding="utf-8"))
 
