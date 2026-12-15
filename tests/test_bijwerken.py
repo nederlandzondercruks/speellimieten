@@ -35,6 +35,25 @@ class Lezen(unittest.TestCase):
         g, _ = bw.zoek_limieten(PAGINA)
         self.assertLessEqual(len(g["storting"]["fragment"].split()), 12)
 
+    def test_label_met_uitleg_op_volgende_regel(self):
+        # fairplaycasino.nl: "Tijdslimiet:" en "Maximale balans:" staan los van hun uitleg
+        g, _ = bw.zoek_limieten("<p>Tijdslimiet:</p><p>Hiermee bepaal je hoeveel je maximaal per dag wilt spelen. Je kunt maximaal 8 uur per dag instellen.</p>"
+                                "<p>Maximale balans:</p><p>Hiermee bepaal je hoeveel geld je maximaal op je account wilt hebben.</p>")
+        self.assertEqual(g["tijd"]["bedragen"], ["8 uur per dag"])
+        self.assertIn("saldo", g)
+
+    def test_verlies_limiet_met_spatie(self):
+        # ggpoker.nl schrijft "verlies limiet"
+        g, _ = bw.zoek_limieten("<p>Naast de lagere maximum stortingslimieten bieden we een optioneel verlies limiet aan.</p>")
+        self.assertIn("verlies", g)
+
+    def test_tekst_onder_uitklapkopje_in_script_json(self):
+        # winz.nl: kopje in de HTML, uitleg alleen als JSON in een script
+        pagina = ('<span>Stel sessielimieten in</span><script>{"html":"\\u003Cp>Met een sessielimiet bepaal je de langste speeltijd per dag, '
+                  'week of maand.\\u003C\\u002Fp>"}</script>')
+        g, _ = bw.zoek_limieten(pagina)
+        self.assertIn("Met een sessielimiet", g["tijd"]["fragment"])
+
 
 class Bouwen(unittest.TestCase):
     CAS = [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"]}, {"casino": "B", "domein": "b.nl", "paginas": []},

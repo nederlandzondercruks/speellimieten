@@ -41,15 +41,27 @@ WETTELIJK_VELDEN = ["id", "datum", "datum_soort", "wat", "bedrag_eur", "geldt_vo
 
 LIMIETEN = {
     "storting": r"stortingslimiet|stortlimiet|stortingsgrens|nettostortingsgrens|stortingslimieten",
-    "verlies": r"verlieslimiet|verliesgrens|verlieslimieten",
+    "verlies": r"verlies ?limiet|verliesgrens|verlieslimieten",
     "inzet": r"inzetlimiet|inzetgrens|inzetlimieten",
     "tijd": r"tijdslimiet|sessielimiet|inlogtijdslimiet|login tijdslimiet|speeltijdlimiet|tijdslimieten|sessielimieten",
-    "saldo": r"saldolimiet|balanslimiet|saldogrens",
+    "saldo": r"saldolimiet|balanslimiet|saldogrens|maximale balans",
 }
 BEDRAG = re.compile(r"€\s?\d[\d.]*(?:,\d+)?(?:\s?(?:per|/)\s?(?:dag|week|maand|kalendermaand))?|\b\d+\s?(?:uur|uren)(?:\s?per\s?(?:dag|week|maand))?", re.I)
 
 
+def ingebedde_tekst(raw):
+    """Pagina's als winz.nl zetten de tekst onder een uitklapkopje alleen als JSON ("html":"...") in een script, niet in de HTML."""
+    delen = []
+    for m in re.finditer(r'"html":"((?:[^"\\]|\\.)*)"', raw):
+        try:
+            delen.append(json.loads('"%s"' % m.group(1)))
+        except ValueError:
+            pass
+    return "\n".join(delen)
+
+
 def zichtbare_regels(raw):
+    raw = raw + "\n" + ingebedde_tekst(raw)
     raw = re.sub(r"(?is)<(script|style|noscript|template|svg)\b.*?</\1>", " ", raw)
     raw = re.sub(r"(?i)</(p|li|h\d|div|tr|td|dd|dt|label|span)>|<br\s*/?>", "\n", raw)
     regels = [" ".join(l.split()) for l in html.unescape(re.sub(r"<[^>]+>", " ", raw)).splitlines()]
@@ -68,6 +80,8 @@ def zoek_limieten(raw):
     """Geeft (dict limiet -> {fragment, bedragen}, aantal leesbare woorden). Alleen regels van 25 tot 400 tekens tellen mee."""
     regels = zichtbare_regels(raw)
     woorden = sum(len(l.split()) for l in regels)
+    # een kort label ("Tijdslimiet:") met de uitleg op de volgende regel telt als een regel
+    regels = regels + [regels[i] + " " + regels[i + 1] for i in range(len(regels) - 1) if len(regels[i]) < 25 and regels[i].endswith(":")]
     uit = {}
     for naam, patroon in LIMIETEN.items():
         rx = re.compile(patroon, re.I)
