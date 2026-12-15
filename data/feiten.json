@@ -33,7 +33,7 @@
     "domein": "ggpoker.nl",
     "limiet": "tijd",
     "bedragen": [],
-    "feit": "Verplicht: een maximum aan toegangstijd tot de spelersinterface per dag, week of maand. Bereik je de maandlimiet, dan is je account de rest van die maand geschorst."
+    "feit": "Verplicht: een maximum aan inlogtijd per dag, week of maand. Bereik je de maandlimiet, dan is je account de rest van die maand geschorst."
   },
   {
     "domein": "ggpoker.nl",
