@@ -60,7 +60,7 @@
       "https://fairplaycasino.nl/klantenservice/verantwoord-spelen"
     ],
     "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://fairplaycasino.nl/klantenservice/verantwoord-spelen"
     ]
@@ -72,7 +72,7 @@
       "https://888.nl/nl/responsible-gaming"
     ],
     "status": "gelezen, geen limiet genoemd",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://888.nl/nl/responsible-gaming"
     ]
@@ -85,7 +85,7 @@
       "https://starcasino.nl/help/verantwoordspelen"
     ],
     "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://starcasino.nl/verantwoord-spelen",
       "https://starcasino.nl/help/verantwoordspelen"
@@ -153,7 +153,7 @@
       "https://ggpoker.nl/responsible-gaming/"
     ],
     "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://ggpoker.nl/responsible-gaming/"
     ]
@@ -165,7 +165,7 @@
       "https://nl.onecasino.com/information/responsiblegaming"
     ],
     "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://nl.onecasino.com/information/responsiblegaming"
     ]
@@ -176,11 +176,12 @@
     "paginas": [
       "https://unibet.nl/general-info/whentostop"
     ],
-    "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "status": "niet gelezen",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://unibet.nl/general-info/whentostop"
-    ]
+    ],
+    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)"
   },
   {
     "casino": "Winz",
@@ -189,7 +190,7 @@
       "https://winz.nl/over-ons/verantwoord-spelen"
     ],
     "status": "gelezen",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://winz.nl/over-ons/verantwoord-spelen"
     ]
@@ -246,7 +247,7 @@
       "https://getlucky.nl/nl/responsible-gaming"
     ],
     "status": "gelezen, geen limiet genoemd",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://getlucky.nl/nl/responsible-gaming"
     ]
@@ -258,7 +259,7 @@
       "https://comeon.nl/nl/responsible-gaming"
     ],
     "status": "gelezen, geen limiet genoemd",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://comeon.nl/nl/responsible-gaming"
     ]
@@ -280,7 +281,7 @@
       "https://zebet.nl/nl/personal-data/responsible-gambling"
     ],
     "status": "gelezen, geen limiet genoemd",
-    "gelezen_op": "2026-12-16",
+    "gelezen_op": "2026-12-18",
     "gelezen_paginas": [
       "https://zebet.nl/nl/personal-data/limites",
       "https://zebet.nl/nl/personal-data/responsible-gambling"

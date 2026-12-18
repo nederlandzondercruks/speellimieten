@@ -1,6 +1,11 @@
 {
-  "gelezen_op": "2026-12-16",
+  "gelezen_op": "2026-12-18",
   "erbij": [],
-  "weg": [],
+  "weg": [
+    "unibet.nl: saldo",
+    "unibet.nl: storting",
+    "unibet.nl: tijd",
+    "unibet.nl: verlies"
+  ],
   "bedrag_veranderd": []
 }
