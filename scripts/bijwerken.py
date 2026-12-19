@@ -150,10 +150,17 @@ def bouw(casinos, lees, vandaag):
             for naam, bew in g.items():
                 if naam not in gevonden:
                     gevonden[naam] = (bew, url)
-        if not gelezen:
-            c["status"], c["reden"] = "niet gelezen", reden or "niet bereikbaar"
-        elif woorden_totaal < MIN_WOORDEN:
-            c["status"], c["reden"] = "niet gelezen", "de pagina heeft geen leesbare tekst in de HTML (JavaScript)"
+        fout = None if gelezen and woorden_totaal >= MIN_WOORDEN else (
+            (reden or "niet bereikbaar") if not gelezen else "de pagina heeft geen leesbare tekst in de HTML (JavaScript)")
+        if fout and c.get("status", "").startswith("gelezen"):
+            # een mislukte lezing is geen verwijdering: stand, gelezen_op en regels blijven zoals ze waren
+            c["niet_nagelezen_op"], c["niet_nagelezen_reden"] = vandaag, fout
+            uit.append(c)
+            continue
+        c.pop("niet_nagelezen_op", None)
+        c.pop("niet_nagelezen_reden", None)
+        if fout:
+            c["status"], c["reden"] = "niet gelezen", fout
         else:
             c["status"] = "gelezen" if gevonden else "gelezen, geen limiet genoemd"
             c.pop("reden", None)
@@ -282,11 +289,18 @@ def main(argv=None):
     rijen, open_ = met_feiten(rijen, lees_json(DATA / "feiten.json", []))
     if open_:
         print("nog te beoordelen (geen feit in data/feiten.json): " + ", ".join(open_))
+    oud = lees_json(DATA / "limieten.json", [])
+    vast = {c["domein"] for c in nieuw if c.get("niet_nagelezen_op") == vandaag and c["status"] == "gelezen"}
+    if vast:  # casino's die vandaag niet te lezen waren houden hun regels van de laatste goede lezing
+        volgorde = {c["domein"]: i for i, c in enumerate(nieuw)}
+        rijen = sorted(rijen + [r for r in oud if r["domein"] in vast], key=lambda r: volgorde[r["domein"]])
+        for c in nieuw:
+            if c["domein"] in vast:
+                print("NIET NAGELEZEN\t%s\t%s" % (c["domein"], c["niet_nagelezen_reden"]))
     met_regel = {r["domein"] for r in rijen}
     for c in nieuw:
         if c["status"] == "gelezen" and c["domein"] not in met_regel:
             c["status"] = "gelezen, geen limiet genoemd"
-    oud = lees_json(DATA / "limieten.json", [])
     v = verschil(oud, rijen)
     print("casino's gelezen: %d van %d; regels: %d (was %d); erbij %d, weg %d, bedrag veranderd %d" % (
         sum(c["status"].startswith("gelezen") for c in nieuw), len(nieuw), len(rijen), len(oud), len(v["erbij"]), len(v["weg"]), len(v["bedrag_veranderd"])))

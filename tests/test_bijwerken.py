@@ -72,6 +72,62 @@ class Bouwen(unittest.TestCase):
         self.assertNotIn("https://d.nl/rg", gevraagd)
 
 
+class MislukteLezing(unittest.TestCase):
+    """Een casino dat niet te lezen is, is niet uit de lijst: stand en regels blijven, het staat als niet nagelezen."""
+    LEEG = "<p>%s</p>" % ("leeg " * 10)
+
+    def test_bouw_houdt_stand_en_markeert(self):
+        for pagina in ((404, ""), (200, self.LEEG)):
+            cas = [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"], "status": "gelezen", "gelezen_op": "2026-12-16",
+                    "gelezen_paginas": ["https://a.nl/rg"]}]
+            rijen, uit = bw.bouw(cas, lambda u: pagina, "2026-12-18")
+            self.assertEqual(rijen, [])  # de regels komen in main() uit de vorige lijst
+            self.assertEqual((uit[0]["status"], uit[0]["gelezen_op"], uit[0]["niet_nagelezen_op"]), ("gelezen", "2026-12-16", "2026-12-18"))
+            self.assertNotIn("reden", uit[0])
+
+    def test_gelukte_lezing_wist_de_markering(self):
+        cas = [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"], "status": "gelezen", "niet_nagelezen_op": "2026-12-18",
+                "niet_nagelezen_reden": "HTTP 404"}]
+        _, uit = bw.bouw(cas, lambda u: (200, PAGINA), "2026-12-19")
+        self.assertNotIn("niet_nagelezen_op", uit[0])
+        self.assertNotIn("niet_nagelezen_reden", uit[0])
+
+    def test_eerste_mislukte_lezing_blijft_niet_gelezen(self):
+        _, uit = bw.bouw([{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"]}], lambda u: (404, ""), "2026-12-18")
+        self.assertEqual((uit[0]["status"], uit[0]["reden"]), ("niet gelezen", "HTTP 404"))
+
+    def test_main_houdt_regels_en_logt_geen_verwijdering(self):
+        import tempfile
+        oude_rij = {"casino": "A", "domein": "a.nl", "limiet": "storting", "bedragen": [], "feit": "f", "bron_url": "https://a.nl/rg", "gelezen_op": "2026-12-16"}
+        cas = [{"casino": "A", "domein": "a.nl", "paginas": ["https://a.nl/rg"], "status": "gelezen", "gelezen_op": "2026-12-16", "gelezen_paginas": []},
+               {"casino": "B", "domein": "b.nl", "paginas": ["https://b.nl/rg"]}]
+        feiten = [{"domein": "b.nl", "limiet": "storting", "bedragen": ["€500 per maand"], "feit": "g"}]
+
+        class Lezer:
+            def __init__(self, map_=None):
+                pass
+
+            def get(self, url):
+                return (200, PAGINA) if "b.nl" in url else (503, "")
+
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            for naam, w in (("limieten.json", [oude_rij]), ("casinos.json", cas), ("feiten.json", feiten)):
+                (t / naam).write_text(json.dumps(w), encoding="utf-8")
+            data, lezer = bw.DATA, bw.Lezer
+            bw.DATA, bw.Lezer = t, Lezer
+            try:
+                self.assertEqual(bw.main(["--schrijf"]), 0)
+            finally:
+                bw.DATA, bw.Lezer = data, lezer
+            rijen = json.loads((t / "limieten.json").read_text(encoding="utf-8"))
+            self.assertEqual([(r["domein"], r["gelezen_op"]) for r in rijen], [("a.nl", "2026-12-16"), ("b.nl", bw.dt.date.today().isoformat())])
+            w = json.loads((t / "wijzigingen.json").read_text(encoding="utf-8"))
+            self.assertEqual((w["weg"], w["erbij"]), ([], ["b.nl: storting"]))
+            a = json.loads((t / "casinos.json").read_text(encoding="utf-8"))[0]
+            self.assertEqual(a["status"], "gelezen")
+
+
 class Feiten(unittest.TestCase):
     def test_regel_zonder_feit_valt_weg(self):
         rijen = [{"casino": "A", "domein": "a.nl", "limiet": "storting", "bedragen": [], "fragment": "Wat is een limiet?", "bron_url": "https://a.nl/rg", "gelezen_op": "2026-12-15"},
