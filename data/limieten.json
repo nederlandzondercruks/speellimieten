@@ -158,6 +158,42 @@
     "gelezen_op": "2026-12-18"
   },
   {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "storting",
+    "bedragen": [],
+    "feit": "Een maximum aan stortingen per dag, week of maand. Is het bereikt, dan kun je niet meer storten tot de limiet opnieuw begint.",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-16"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "verlies",
+    "bedragen": [],
+    "feit": "Het hoogste nettoverlies op één product per dag, week of maand; winsten tellen mee. Is het bereikt, dan kun je op dat product niet meer spelen tot de limiet opnieuw begint.",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-16"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "tijd",
+    "bedragen": [],
+    "feit": "Een sessielimiet per dag, week of maand: het aantal uren dat je ingelogd kunt blijven. Daarna word je automatisch uitgelogd. De ingelogde tijd telt mee, niet alleen de speeltijd.",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-16"
+  },
+  {
+    "casino": "Unibet",
+    "domein": "unibet.nl",
+    "limiet": "saldo",
+    "bedragen": [],
+    "feit": "Wat boven je saldolimiet uitkomt, wordt apart gezet als beschermde winst en aan het einde van de dag naar je gestuurd.",
+    "bron_url": "https://unibet.nl/general-info/whentostop",
+    "gelezen_op": "2026-12-16"
+  },
+  {
     "casino": "Winz",
     "domein": "winz.nl",
     "limiet": "storting",

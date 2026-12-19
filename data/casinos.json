@@ -176,12 +176,13 @@
     "paginas": [
       "https://unibet.nl/general-info/whentostop"
     ],
-    "status": "niet gelezen",
-    "gelezen_op": "2026-12-18",
+    "status": "gelezen",
+    "gelezen_op": "2026-12-16",
     "gelezen_paginas": [
       "https://unibet.nl/general-info/whentostop"
     ],
-    "reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)"
+    "niet_nagelezen_op": "2026-12-18",
+    "niet_nagelezen_reden": "de pagina heeft geen leesbare tekst in de HTML (JavaScript)"
   },
   {
     "casino": "Winz",
