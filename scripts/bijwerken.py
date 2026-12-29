@@ -33,7 +33,7 @@ import urllib.robotparser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 USER_AGENT = "ocz-speellimieten/1.0 (open data on limits named by Dutch-licensed casinos; https://onlinecasinozondercruks.io/speellimieten/)"
-MIN_INTERVAL = 1.05
+MIN_INTERVAL = 3.0  # hoogstens een verzoek per 3 seconden
 MIN_WOORDEN = 150  # minder leesbare woorden: een lege JavaScript-pagina, we lezen er niets uit
 VERBODEN_AGENTEN = re.compile(r"claude|anthropic|gpt|ccbot|perplexity|google-extended|bytespider|amazonbot|cohere|meta-external|ai2bot|omgili|diffbot", re.I)
 VELDEN = ["casino", "domein", "limiet", "bedragen", "feit", "bron_url", "gelezen_op"]
@@ -125,6 +125,11 @@ def verschil(oud, nieuw):
             "bedrag_veranderd": sorted("%s: %s" % k for k in n if k in o and n[k]["bedragen"] != o[k]["bedragen"])}
 
 
+def is_dicht(status):
+    """Geweigerd of geen antwoord (ook een overgeslagen host): dan verandert er niets aan dit casino."""
+    return status in (0, 401, 403, 429) or str(status).startswith(("host ", "robots.txt"))
+
+
 def bouw(casinos, lees, vandaag):
     """casinos: lijst uit data/casinos.json. lees(url) -> (status, tekst of reden). Geeft (rijen, nieuwe casinolijst)."""
     rijen, uit = [], []
@@ -139,9 +144,11 @@ def bouw(casinos, lees, vandaag):
             c.update(status="niet gelezen", reden="geen pagina over verantwoord spelen of limieten gevonden als link op de openingspagina")
             uit.append(c)
             continue
+        dicht = False
         for url in c["paginas"]:
             status, tekst = lees(url)
             if status != 200:
+                dicht = dicht or is_dicht(status)
                 reden = reden or ("HTTP %s" % status if isinstance(status, int) else str(status))
                 continue
             gelezen.append(url)
@@ -152,9 +159,14 @@ def bouw(casinos, lees, vandaag):
                     gevonden[naam] = (bew, url)
         fout = None if gelezen and woorden_totaal >= MIN_WOORDEN else (
             (reden or "niet bereikbaar") if not gelezen else "de pagina heeft geen leesbare tekst in de HTML (JavaScript)")
+        if dicht and c.get("status"):
+            fout = fout or reden
         if fout and c.get("status", "").startswith("gelezen"):
             # een mislukte lezing is geen verwijdering: stand, gelezen_op en regels blijven zoals ze waren
             c["niet_nagelezen_op"], c["niet_nagelezen_reden"] = vandaag, fout
+            uit.append(c)
+            continue
+        if dicht and c.get("status"):
             uit.append(c)
             continue
         c.pop("niet_nagelezen_op", None)
@@ -221,6 +233,7 @@ class Lezer:
         proxy = __import__("os").environ.get("ALL_PROXY", "")
         self.via_curl = proxy.lower().startswith("socks")
         self.robots = {}
+        self.dicht, self.gezien = {}, {}  # host -> reden; adres -> antwoord
         self.map = None
         if map_:
             self.map = {}
@@ -248,10 +261,27 @@ class Lezer:
     def get(self, url):
         if self.map is not None:
             return self.map.get(url, (0, "niet opgeslagen"))
+        if url not in self.gezien:
+            self.gezien[url] = self._lees(url)
+        return self.gezien[url]
+
+    def _sluit(self, url, status, reden=""):
+        """401/403/429, een weigerende robots.txt of geen antwoord: deze host vragen we deze run niet meer."""
+        host = urllib.parse.urlparse(url).netloc
+        if status not in (0, 401, 403, 429, "robots") or host in self.dicht:
+            return
+        if status:
+            print("refused: %s %s" % (host, status), flush=True)
+        self.dicht[host] = reden or "host overgeslagen: " + ("HTTP %s" % status if status else "geen antwoord")
+
+    def _lees(self, url):
         p = urllib.parse.urlparse(url)
         host = p.scheme + "://" + p.netloc
+        if p.netloc in self.dicht:
+            return self.dicht[p.netloc], ""
         if host not in self.robots:
             st, txt = self._ophalen(host + "/robots.txt")
+            self._sluit(url, st)
             rp = urllib.robotparser.RobotFileParser()
             reden = ""
             if st >= 500 or st == 0:
@@ -264,9 +294,15 @@ class Lezer:
                         reden = "robots.txt verbiedt geautomatiseerd lezen"
             self.robots[host] = (rp, reden)
         rp, reden = self.robots[host]
-        if reden:
+        if p.netloc in self.dicht:
+            return self.dicht[p.netloc], ""
+        if reden or not rp.can_fetch(USER_AGENT, url):
+            reden = reden or "robots.txt verbiedt deze pagina"
+            self._sluit(url, "robots", reden)
             return reden, ""
-        return (self._ophalen(url) if rp.can_fetch(USER_AGENT, url) else ("robots.txt verbiedt deze pagina", ""))
+        uit = self._ophalen(url)
+        self._sluit(url, uit[0])
+        return uit
 
 
 def main(argv=None):
